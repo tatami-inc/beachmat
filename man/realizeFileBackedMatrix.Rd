@@ -13,7 +13,7 @@ isFileBackedMatrix(x)
 \item{x}{A \link[DelayedArray]{DelayedMatrix} object.}
 }
 \value{
-For \code{realizeFileBackedMatrix}, an ordinary matrix or a dgCMatrix, depending on whether \code{\link[DelayedArray]{is_sparse}(x)}.
+For \code{realizeFileBackedMatrix}, an ordinary matrix or a dgCMatrix, depending on whether \code{\link[S4Arrays]{is_sparse}(x)}.
 
 For \code{isFileBackedMatrix}, a logical scalar indicating whether \code{x} has file-backed components.
 }
