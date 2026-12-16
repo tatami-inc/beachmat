@@ -33,7 +33,7 @@ Ordinary matrices, CsparseMatrix or \link[SparseArray]{SparseMatrix} objects may
 
 \item{...}{Further arguments to pass to \code{FUN}.}
 
-\item{grid}{An \link[DelayedArray]{ArrayGrid} object specifying how \code{x} should be split into blocks.
+\item{grid}{An \link[S4Arrays]{ArrayGrid} object specifying how \code{x} should be split into blocks.
 For \code{colBlockApply} and \code{rowBlockApply}, blocks should consist of consecutive columns and rows, respectively.
 Alternatively, this can be set to \code{TRUE} or \code{FALSE}, see Details.}
 
@@ -58,7 +58,7 @@ Note that the fragmentation of \code{x} into blocks is not easily predictable,
 meaning that \code{FUN} should be capable of operating on each row/column independently.
 Users can retrieve the current location of each block of \code{x} by calling \code{\link[DelayedArray]{currentViewport}} inside \code{FUN}.
 
-If \code{grid} is not explicitly set to an \link[DelayedArray]{ArrayGrid} object, it can take several values:
+If \code{grid} is not explicitly set to an \link[S4Arrays]{ArrayGrid} object, it can take several values:
 \itemize{
 \item If \code{TRUE}, the function will choose a grid that (i) respects the memory limits in \code{\link[DelayedArray]{getAutoBlockSize}}
 and (ii) fragments \code{x} into sufficiently fine chunks that every worker in \code{BPPARAM} gets to do something.

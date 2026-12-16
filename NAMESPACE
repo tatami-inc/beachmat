@@ -59,7 +59,6 @@ importFrom(BiocGenerics,
 )
 importFrom(DelayedArray,
   DelayedArray,
-  DummyArrayGrid,
   blockApply,
   colAutoGrid,
   contentIsPristine,
@@ -69,8 +68,6 @@ importFrom(DelayedArray,
   getAutoBPPARAM,
   getAutoBlockLength,
   isPristine,
-  is_sparse,
-  makeNindexFromArrayViewport,
   netSubsetAndAperm,
   nseed,
   rowAutoGrid,
@@ -81,6 +78,11 @@ importFrom(DelayedArray,
 )
 importFrom(Matrix,t)
 importFrom(Rcpp,sourceCpp)
+importFrom(S4Arrays,
+  DummyArrayGrid,
+  is_sparse,
+  makeNindexFromArrayViewport
+)
 importFrom(SparseArray,
   nzvals,
   nzwhich

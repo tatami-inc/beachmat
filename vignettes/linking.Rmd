@@ -25,7 +25,7 @@ This enables Bioconductor packages to use C++ for high-performance processing of
 - ordinary dense `matrix` objects
 - dense and sparse matrices from the `r CRANpkg("Matrix")` package
 - `DelayedMatrix` objects with delayed operations from the `r Biocpkg("DelayedArray")` package
-- and any abstract matrix-like object with a `DelayedArray::extract_array()` method.
+- and any abstract matrix-like object with an `S4Arrays::extract_array()` method.
 
 Where possible, `r Biocpkg("beachmat")` will map the R object to its C++ representation, bypassing the R interpreter to directly extract the matrix contents.
 This provides fast access by avoiding R-level evaluation, saves memory by avoiding block processing and memory allocations, and permits more fine-grained parallelization.

@@ -5,7 +5,7 @@
 #' @param x A \link[DelayedArray]{DelayedMatrix} object.
 #'
 #' @return 
-#' For \code{realizeFileBackedMatrix}, an ordinary matrix or a dgCMatrix, depending on whether \code{\link[DelayedArray]{is_sparse}(x)}.
+#' For \code{realizeFileBackedMatrix}, an ordinary matrix or a dgCMatrix, depending on whether \code{\link[S4Arrays]{is_sparse}(x)}.
 #'
 #' For \code{isFileBackedMatrix}, a logical scalar indicating whether \code{x} has file-backed components.
 #'
@@ -26,7 +26,7 @@
 #' realizeFileBackedMatrix(mat2) # realized into memory
 #' 
 #' @export
-#' @importFrom DelayedArray is_sparse
+#' @importFrom S4Arrays is_sparse
 #' @importClassesFrom Matrix sparseMatrix
 realizeFileBackedMatrix <- function(x) {
     .Deprecated()

@@ -8,7 +8,7 @@
 #' for \code{colBlockApply} and \code{rowBlockApply} respectively.
 #' Ordinary matrices, CsparseMatrix or \link[SparseArray]{SparseMatrix} objects may be passed as the first argument.
 #' @param ... Further arguments to pass to \code{FUN}.
-#' @param grid An \link[DelayedArray]{ArrayGrid} object specifying how \code{x} should be split into blocks.
+#' @param grid An \link[S4Arrays]{ArrayGrid} object specifying how \code{x} should be split into blocks.
 #' For \code{colBlockApply} and \code{rowBlockApply}, blocks should consist of consecutive columns and rows, respectively.
 #' Alternatively, this can be set to \code{TRUE} or \code{FALSE}, see Details.
 #' @param coerce.sparse Logical scalar indicating whether blocks of a sparse \link[DelayedArray]{DelayedMatrix} \code{x} should be automatically coerced into CsparseMatrix objects. 
@@ -28,7 +28,7 @@
 #' meaning that \code{FUN} should be capable of operating on each row/column independently.
 #' Users can retrieve the current location of each block of \code{x} by calling \code{\link[DelayedArray]{currentViewport}} inside \code{FUN}.
 #'
-#' If \code{grid} is not explicitly set to an \link[DelayedArray]{ArrayGrid} object, it can take several values:
+#' If \code{grid} is not explicitly set to an \link[S4Arrays]{ArrayGrid} object, it can take several values:
 #' \itemize{
 #' \item If \code{TRUE}, the function will choose a grid that (i) respects the memory limits in \code{\link[DelayedArray]{getAutoBlockSize}}
 #' and (ii) fragments \code{x} into sufficiently fine chunks that every worker in \code{BPPARAM} gets to do something.
@@ -86,7 +86,8 @@ rowBlockApply <- function(x, FUN, ..., grid=NULL, coerce.sparse=TRUE, BPPARAM=ge
 }
 
 #' @importFrom methods is
-#' @importFrom DelayedArray blockApply DummyArrayGrid isPristine seed DelayedArray
+#' @importFrom S4Arrays DummyArrayGrid
+#' @importFrom DelayedArray blockApply isPristine seed DelayedArray
 .blockApply2 <- function(x, FUN, ..., grid, BPPARAM, coerce.sparse=TRUE, beachmat_by_row=FALSE) {
     if (is(x, "DelayedArray")) {
         if (isPristine(x)) {
@@ -149,7 +150,7 @@ rowBlockApply <- function(x, FUN, ..., grid=NULL, coerce.sparse=TRUE, BPPARAM=ge
                 # In serial or shared-memory cases, we can do the subsetting in each worker.
                 # This avoids the effective copy of the entire matrix when we split it up,
                 # while also bypassing any need to serialize the entire matrix to the workers.
-                output <- DelayedArray:::bplapply2(seq_along(grid), function(i) {
+                output <- S4Arrays:::bplapply2(seq_along(grid), function(i) {
                     block <- .subset_matrix(x, grid[[i]], extra[[i]])
                     frag.info <- list(grid, i, block)
                     .viewport_helper(frag.info, beachmat_internal_FUN=FUN, ...)
@@ -164,7 +165,7 @@ rowBlockApply <- function(x, FUN, ..., grid=NULL, coerce.sparse=TRUE, BPPARAM=ge
                     block <- .subset_matrix(x, grid[[i]], extra[[i]])
                     fragments[[i]] <- list(grid, i, block)
                 }
-                output <- DelayedArray:::bplapply2(fragments, FUN=.viewport_helper, beachmat_internal_FUN=FUN, ..., BPPARAM=BPPARAM)
+                output <- S4Arrays:::bplapply2(fragments, FUN=.viewport_helper, beachmat_internal_FUN=FUN, ..., BPPARAM=BPPARAM)
             }
         }
     }
@@ -230,7 +231,7 @@ rowBlockApply <- function(x, FUN, ..., grid=NULL, coerce.sparse=TRUE, BPPARAM=ge
 
 #' @useDynLib beachmat
 #' @importFrom Rcpp sourceCpp
-#' @importFrom DelayedArray makeNindexFromArrayViewport
+#' @importFrom S4Arrays makeNindexFromArrayViewport
 #' @importFrom methods new
 .subset_matrix <- function(x, vp, rowsparse=NULL) {
     if (is.null(rowsparse)) {
